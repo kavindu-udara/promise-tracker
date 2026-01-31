@@ -5,8 +5,8 @@ import heroImage from "@/assets/landing-page.jpeg";
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-zinc-50 font-sans text-zinc-950">
-      <div className="pointer-events-none absolute -left-32 top-[-10rem] h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl" />
-      <div className="pointer-events-none absolute right-[-8rem] top-24 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 -top-40 h-80 w-80 rounded-full bg-emerald-200/40 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 top-24 h-72 w-72 rounded-full bg-indigo-200/40 blur-3xl" />
 
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pb-6 pt-8">
         <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-100">
@@ -71,7 +71,7 @@ export default function Home() {
             <div className="relative overflow-hidden rounded-[2.5rem] bg-white p-4 shadow-xl ring-1 ring-zinc-200">
               <Image
                 alt="Playful preview of the promise tracker experience"
-                className="h-full w-full rounded-[2rem] object-cover"
+                className="h-full w-full rounded-4xl object-cover"
                 priority
                 src={heroImage}
               />

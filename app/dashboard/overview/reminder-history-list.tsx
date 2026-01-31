@@ -67,7 +67,6 @@ function formatDate(dateStr: string) {
 
 export function ReminderHistoryList({ logs }: ReminderHistoryListProps) {
   const [showAll, setShowAll] = useState(false);
-  const grouped = groupByDate(logs);
   const displayLogs = showAll ? logs : logs.slice(0, 3);
 
   return (

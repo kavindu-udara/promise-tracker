@@ -2,8 +2,6 @@ import { redirect } from "next/navigation";
 
 import { createSupabaseServerClient } from "@/app/lib/supabase/server";
 import { calculateStreaks } from "@/app/dashboard/streaks";
-import { StreakVisualizer } from "@/app/dashboard/overview/streak-visualizer";
-import { ProgressGraph } from "@/app/dashboard/overview/progress-graph";
 import { ReminderHistoryList } from "@/app/dashboard/overview/reminder-history-list";
 import { StreakSection } from "@/app/dashboard/overview/streak-section";
 import { ProgressSection } from "@/app/dashboard/overview/progress-section";
@@ -35,6 +33,22 @@ export default async function OverviewPage() {
     .select("id, promise_id, reminder_time, escalation_level, promises(title)")
     .eq("user_id", user.id)
     .order("reminder_time", { ascending: false });
+
+  // Type the reminder logs to match expected format
+  type RemoteReminderLog = {
+    id: string;
+    promise_id: string;
+    reminder_time: string;
+    escalation_level: number;
+    promises: { title: string } | null;
+  };
+
+  const typedReminderLogs = (reminderLogs as RemoteReminderLog[] | null)?.map(log => ({
+    id: log.id,
+    reminder_time: log.reminder_time,
+    escalation_level: log.escalation_level,
+    promises: log.promises,
+  })) ?? [];
 
   const { data: weeklyInsight } = await supabase
     .from("weekly_insights")
@@ -104,7 +118,7 @@ export default async function OverviewPage() {
           checkInsByPromise={checkInsByPromise}
         />
 
-        <ReminderHistoryList logs={reminderLogs ?? []} />
+        <ReminderHistoryList logs={typedReminderLogs} />
       </div>
     </div>
   );
